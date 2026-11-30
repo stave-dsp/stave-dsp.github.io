@@ -45,18 +45,20 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline
 .tag { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .btn { display: inline-flex; align-items: baseline; gap: 10px; border-radius: 7px; padding: 12px 18px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; border: 0; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); white-space: nowrap; }
 .btn:hover { filter: brightness(1.08); }
-.main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(20px, 3.5vw, 48px); align-items: stretch; min-height: 0; }
-.pitch { align-self: center; display: grid; gap: clamp(10px, 2.2vh, 20px); align-content: center; min-height: 0; }
-h1 { margin: 0; font-family: var(--display); font-size: clamp(30px, min(4.6vw, 7.4vh), 68px); line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -.02em; text-wrap: balance; }
+.main { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 18px); min-height: 0; }
+.pitch { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 56px); row-gap: 8px; align-items: end; min-height: 0; }
+.pitch .tag { grid-column: 1 / -1; }
+.pitch .side { display: grid; gap: 10px; align-content: end; }
+h1 { margin: 0; font-family: var(--display); font-size: clamp(26px, min(3.6vw, 6vh), 56px); line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -.02em; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(in srgb, var(--teal) 45%, transparent); }
 .lede { margin: 0; color: var(--dim); font-size: clamp(14px, min(1.2vw, 2vh), 17px); max-width: 44ch; }
-.proof { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.proof li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: baseline; padding: clamp(5px, 1vh, 9px) 0; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--dim); }
-.proof b { font: 700 18px/1 var(--display); font-stretch: 115%; color: var(--fg); font-variant-numeric: tabular-nums; }
+.proof { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.proof li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--dim); }
+.proof b { font: 700 16px/1 var(--display); font-stretch: 115%; color: var(--fg); font-variant-numeric: tabular-nums; }
 .fine { font: 11.5px/1.5 var(--mono); color: var(--dim); }
 
 /* The session */
-.daw { min-height: 0; height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(55,227,207,.07); font-size: 12px; user-select: none; }
+.daw { min-height: 0; height: 100%; font-size: 13px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(55,227,207,.07); font-size: 12px; user-select: none; }
 .bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
 .bar .dots { display: flex; gap: 6px; margin-right: 6px; }
 .bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
@@ -67,13 +69,13 @@ h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(
 .play.on svg { fill: #04110f; }
 .bar .grow { flex: 1; }
 .bar .title { font: 600 12px var(--body); color: var(--dim); }
-.ruler { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); height: 20px; border-bottom: 1px solid var(--line); background: var(--ground); --head: clamp(110px, 16vw, 168px); }
+.ruler { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); height: 24px; border-bottom: 1px solid var(--line); background: var(--ground); --head: clamp(130px, 14vw, 220px); }
 .ruler .marks { position: relative; }
 .ruler .marks span { position: absolute; top: 4px; font: 10px var(--mono); color: var(--dim); }
-.tracks { position: relative; min-height: 0; display: grid; grid-auto-rows: minmax(36px, 1fr); --head: clamp(110px, 16vw, 168px); }
+.tracks { position: relative; min-height: 0; display: grid; grid-auto-rows: minmax(44px, 1fr); --head: clamp(130px, 14vw, 220px); }
 .track { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); border-bottom: 1px solid var(--line); min-height: 0; }
 .head { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 0; background: var(--panel); border-right: 1px solid var(--line); border-left: 3px solid var(--c); min-width: 0; }
-.head b { flex: 1; font: 600 12.5px/1.2 var(--body); padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head b { flex: 1; font: 600 14px/1.2 var(--body); padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sq { width: 20px; height: 16px; border-radius: 3px; border: 1px solid var(--line); background: var(--raise); font: 10px/1 var(--body); color: var(--dim); cursor: pointer; padding: 0; }
 .sq.m.on { background: var(--amber); border-color: var(--amber); color: #120c00; }
 .sq.s.on { background: #5684ff; border-color: #5684ff; color: #fff; }
@@ -88,14 +90,14 @@ h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(
 .choice { border: 1px solid var(--line); background: var(--raise); color: var(--fg); border-radius: 4px; padding: 6px 9px; font: 600 11.5px/1 var(--body); cursor: pointer; }
 .choice.on { background: var(--teal); border-color: var(--teal); color: #04110f; box-shadow: 0 0 14px color-mix(in srgb, var(--teal) 40%, transparent); }
 .choice[data-gear="ballast"].on { background: var(--amber); border-color: var(--amber); color: #120c00; box-shadow: 0 0 14px color-mix(in srgb, var(--amber) 40%, transparent); }
-.face { position: relative; width: clamp(140px, 17vw, 240px); aspect-ratio: 2.5/1; border-radius: 4px; background: #000; border: 1px solid var(--line); overflow: hidden; }
+.face { position: relative; width: clamp(160px, 22vw, 340px); aspect-ratio: 2.5/1; border-radius: 4px; background: #000; border: 1px solid var(--line); overflow: hidden; }
 .face img, .face span { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .15s; }
 .face span { display: grid; place-items: center; font: 11px var(--mono); color: var(--dim); }
 .face .on { opacity: 1; }
 .status { height: 22px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 10.5px/16px var(--mono); color: var(--dim); padding: 0 10px 6px; background: var(--panel); }
 
 @media (max-width: 900px) {
-  .main { grid-template-columns: 1fr; align-content: start; }
+  .pitch { grid-template-columns: 1fr; }
   .proof, .lede { display: none; }
   h1 { font-size: clamp(26px, 7.5vw, 40px); }
   .face { display: none; }
@@ -122,13 +124,14 @@ h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(
     <section class="pitch">
       <span class="tag">Bloom by Bitdepth · macOS · Early access</span>
       <h1>Bloom: the studio for your plugins <em>and your gear.</em></h1>
+      <div class="side">
       <p class="lede">Bloom is a Mac DAW with a low-latency engine, 26 Bitdepth instruments and effects docked in the window, and outboard hardware that plays in time like a plugin. Press play and swap the amp.</p>
       <ul class="proof">
-        <li><b>32</b><span>sample buffers, with 200 tracks recording and playing and zero dropouts</span></li>
-        <li><b>26</b><span>Bitdepth plugins included, in VST3 and CLAP for your other DAWs too</span></li>
-        <li><b>3 min</b><span>to capture your own amp or pedal and play it as a model</span></li>
+        <li><b>32</b><span>sample buffers, 200 tracks, no dropouts</span></li>
+        <li><b>26</b><span>Bitdepth plugins included</span></li>
+        <li><b>3 min</b><span>to model your own amp or pedal</span></li>
       </ul>
-      <span class="fine">Studio, every plugin and updates. Apple Silicon, macOS 11+.</span>
+      </div>
     </section>
 
     <section class="daw" aria-label="Playable demo session">
