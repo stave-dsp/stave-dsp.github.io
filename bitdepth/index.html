@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Bitdepth Studio: a recording and mixing studio for the Mac, with Bitdepth instruments and effects and hardware capture. Early access.">
-<meta property="og:title" content="Bitdepth Audio">
-<meta property="og:description" content="Your plugins. Your hardware. One studio.">
-<meta property="og:image" content="img/studio.jpg">
+<meta name="description" content="Bitdepth Studio: a Mac DAW for your plugins and your gear. Low latency, 26 Bitdepth plugins included, capture your own hardware. Early access.">
+<meta property="og:title" content="Bitdepth Studio">
+<meta property="og:description" content="The studio for your plugins and your gear.">
+<meta property="og:image" content="https://stave-dsp.github.io/bitdepth/img/studio.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230e1320'/%3E%3Cpath d='M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2' fill='none' stroke='%2337e3cf' stroke-width='1.8'/%3E%3C/svg%3E">
 <title>Bitdepth Audio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a studio at night. Blue-black ground, hairline rules, product
-   shots as the heroes, neon used only where something is live. */
+/* Layout: one locked screen. The pitch on the left; on the right a
+   playable Bitdepth session (real plugin renders) in the studio's own look. */
 :root {
   --ground: #070a12;
   --panel: #0e1320;
@@ -22,328 +23,311 @@
   --dim: #8a94ad;
   --teal: #37e3cf;
   --amber: #ffb547;
+  --violet: #a78bfa;
   --rose: #f472b6;
+  --red: #ff4d5e;
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--ground); color: var(--fg); font: 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.label { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-h1, h2, h3 { font-family: var(--display); font-stretch: 112%; text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 700; letter-spacing: -.01em; }
-h3 { font-size: 20px; font-weight: 650; }
-p { margin: 0; max-width: 62ch; }
-.lede { color: var(--dim); font-size: 18px; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--ground); color: var(--fg); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.page { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 2vh, 20px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: clamp(10px, 2vh, 18px); max-width: 1480px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--display); font-stretch: 120%; letter-spacing: .04em; }
+.brand svg { width: 24px; height: 24px; }
+.tag { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.btn { display: inline-flex; align-items: baseline; gap: 10px; border-radius: 7px; padding: 12px 18px; font: 600 15px/1 var(--body); text-decoration: none; background: var(--teal); color: #04110f; border: 0; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); white-space: nowrap; }
+.btn:hover { filter: brightness(1.08); }
+.main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(20px, 3.5vw, 48px); align-items: center; min-height: 0; }
+.pitch { display: grid; gap: clamp(10px, 2.2vh, 20px); align-content: center; min-height: 0; }
+h1 { margin: 0; font-family: var(--display); font-size: clamp(30px, min(4.6vw, 7.4vh), 68px); line-height: .95; font-weight: 800; font-stretch: 122%; letter-spacing: -.02em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(in srgb, var(--teal) 45%, transparent); }
+.lede { margin: 0; color: var(--dim); font-size: clamp(14px, min(1.2vw, 2vh), 17px); max-width: 44ch; }
+.proof { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.proof li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: baseline; padding: clamp(5px, 1vh, 9px) 0; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--dim); }
+.proof b { font: 700 18px/1 var(--display); font-stretch: 115%; color: var(--fg); font-variant-numeric: tabular-nums; }
+.fine { font: 11.5px/1.5 var(--mono); color: var(--dim); }
 
-/* Nav */
-header.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--ground) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ground); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.brand { display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--display); font-stretch: 118%; letter-spacing: .02em; text-decoration: none; }
-.brand svg { width: 26px; height: 26px; }
-.links { display: flex; gap: 22px; font-size: 14px; color: var(--dim); }
-.links a { text-decoration: none; }
-.links a:hover { color: var(--fg); }
-.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; padding: 10px 16px; font: 600 14px/1 var(--body); text-decoration: none; border: 1px solid var(--line); background: var(--raise); color: var(--fg); cursor: pointer; }
-.btn.primary { background: var(--teal); border-color: var(--teal); color: #04110f; box-shadow: 0 0 24px color-mix(in srgb, var(--teal) 35%, transparent); }
-.btn:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-@media (max-width: 720px) { .links { display: none; } }
+/* The session */
+.daw { min-height: 0; max-height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(55,227,207,.07); font-size: 12px; user-select: none; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.bar .dots { display: flex; gap: 6px; margin-right: 6px; }
+.bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.chip { font: 12px/1 var(--mono); padding: 5px 8px; border-radius: 4px; background: var(--raise); color: var(--dim); font-variant-numeric: tabular-nums; }
+.play { width: 34px; height: 26px; border-radius: 5px; border: 0; background: var(--raise); cursor: pointer; display: grid; place-items: center; }
+.play.on { background: var(--teal); }
+.play svg { width: 12px; height: 12px; fill: var(--fg); }
+.play.on svg { fill: #04110f; }
+.bar .grow { flex: 1; }
+.bar .title { font: 600 12px var(--body); color: var(--dim); }
+.ruler { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); height: 20px; border-bottom: 1px solid var(--line); background: var(--ground); --head: clamp(110px, 16vw, 168px); }
+.ruler .marks { position: relative; }
+.ruler .marks span { position: absolute; top: 4px; font: 10px var(--mono); color: var(--dim); }
+.tracks { position: relative; min-height: 0; display: grid; grid-auto-rows: minmax(30px, 1fr); --head: clamp(110px, 16vw, 168px); }
+.track { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); border-bottom: 1px solid var(--line); min-height: 0; }
+.head { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 0; background: var(--panel); border-right: 1px solid var(--line); border-left: 3px solid var(--c); min-width: 0; }
+.head b { flex: 1; font: 600 12.5px/1.2 var(--body); padding-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sq { width: 20px; height: 16px; border-radius: 3px; border: 1px solid var(--line); background: var(--raise); font: 10px/1 var(--body); color: var(--dim); cursor: pointer; padding: 0; }
+.sq.m.on { background: var(--amber); border-color: var(--amber); color: #120c00; }
+.sq.s.on { background: #5684ff; border-color: #5684ff; color: #fff; }
+.lane { position: relative; background: var(--ground); overflow: hidden; }
+.clip { position: absolute; inset: 3px 0 3px 0; border-radius: 3px; background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); overflow: hidden; }
+.clip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clip span { position: absolute; left: 6px; top: 2px; font: 10px var(--body); color: var(--fg); opacity: .9; }
+.playhead { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--amber); box-shadow: 0 0 8px var(--amber); pointer-events: none; left: var(--head); }
+.dock { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 8px 10px; background: var(--panel); align-items: center; }
+.dock .label { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 5px; }
+.choice { border: 1px solid var(--line); background: var(--raise); color: var(--fg); border-radius: 4px; padding: 6px 9px; font: 600 11.5px/1 var(--body); cursor: pointer; }
+.choice.on { background: var(--teal); border-color: var(--teal); color: #04110f; box-shadow: 0 0 14px color-mix(in srgb, var(--teal) 40%, transparent); }
+.choice[data-gear="ballast"].on { background: var(--amber); border-color: var(--amber); color: #120c00; box-shadow: 0 0 14px color-mix(in srgb, var(--amber) 40%, transparent); }
+.face { width: clamp(120px, 15vw, 210px); aspect-ratio: 2.5/1; border-radius: 4px; background: #000 center/cover no-repeat; border: 1px solid var(--line); }
+.status { font: 10.5px var(--mono); color: var(--dim); padding: 0 10px 6px; background: var(--panel); }
 
-/* Hero */
-.hero { padding-block: 72px 40px; position: relative; overflow: hidden; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none; }
-.hero .wrap { position: relative; display: grid; gap: 22px; }
-.hero h1 { font-size: clamp(40px, 7.4vw, 92px); line-height: .96; font-weight: 800; font-stretch: 122%; letter-spacing: -.02em; max-width: 14ch; }
-.hero h1 em { font-style: normal; color: var(--teal); text-shadow: 0 0 28px color-mix(in srgb, var(--teal) 45%, transparent); }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.cta .note { font: 12px var(--mono); color: var(--dim); }
-.shot { margin-top: 36px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(55,227,207,.06); }
-.shot img { display: block; width: 100%; height: auto; }
-.shot figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--dim); }
-
-/* Numbers */
-.specs { border-block: 1px solid var(--line); margin-top: 56px; }
-.specs .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.spec { padding: 26px 20px 26px 0; display: grid; gap: 6px; }
-.spec + .spec { padding-left: 20px; border-left: 1px solid var(--line); }
-.spec b { font: 700 30px/1 var(--display); font-stretch: 115%; font-variant-numeric: tabular-nums; }
-.spec span { color: var(--dim); font-size: 14px; }
-@media (max-width: 820px) { .specs .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .spec:nth-child(3) { border-left: 0; padding-left: 0; } .spec:nth-child(n+3) { border-top: 1px solid var(--line); } }
-
-section.block { padding-block: 96px 24px; }
-.head { display: grid; gap: 14px; margin-bottom: 40px; }
-
-/* Studio features */
-.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.feature { background: var(--panel); padding: 24px; display: grid; gap: 10px; align-content: start; }
-.feature p { color: var(--dim); font-size: 15px; }
-.feature .label { color: var(--teal); }
-@media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
-
-/* Plugins */
-.plugins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.plugin { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
-.plugin .img { background: #000; display: grid; place-items: center; aspect-ratio: 2.1 / 1; overflow: hidden; }
-.plugin .img img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.plugin .body { padding: 20px 22px 22px; display: grid; gap: 8px; align-content: start; }
-.plugin .kind { display: flex; justify-content: space-between; gap: 12px; }
-.plugin p { color: var(--dim); font-size: 15px; }
-.plugin dl { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 0; font: 12px var(--mono); color: var(--dim); }
-.plugin dt { display: inline; color: var(--fg); }
-.plugin dd { display: inline; margin: 0 0 0 6px; }
-@media (max-width: 760px) { .plugins { grid-template-columns: 1fr; } }
-.roster { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-.roster div { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
-.roster b { font: 600 15px/1.2 var(--display); font-stretch: 110%; }
-.roster span { font-size: 13px; color: var(--dim); }
-@media (max-width: 900px) { .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* Capture */
-.capture { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
-.steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
-.steps li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); counter-increment: step; }
-.steps li::before { content: counter(step, decimal-leading-zero); font: 500 12px/1.9 var(--mono); color: var(--amber); }
-.steps b { display: block; font-weight: 600; }
-.steps span { color: var(--dim); font-size: 15px; }
-@media (max-width: 860px) { .capture { grid-template-columns: 1fr; } }
-
-/* Early access */
-.access { margin-block: 96px 0; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 55%), var(--panel); padding: clamp(24px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; }
-.access ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--dim); }
-.access li::before { content: "▪ "; color: var(--teal); }
-form.signup { display: grid; gap: 12px; align-content: start; }
-form.signup label { font-size: 14px; color: var(--dim); }
-form.signup input { width: 100%; padding: 12px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--ground); color: var(--fg); font: 15px var(--body); }
-.formnote { font: 12px var(--mono); color: var(--dim); min-height: 1.5em; }
-@media (max-width: 860px) { .access { grid-template-columns: 1fr; } }
-
-footer { margin-top: 96px; border-top: 1px solid var(--line); }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 28px; font-size: 13px; color: var(--dim); }
-@media (prefers-reduced-motion: reduce) { .hero canvas { display: none; } }
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; align-content: start; }
+  .proof, .lede { display: none; }
+  h1 { font-size: clamp(26px, 7.5vw, 40px); }
+  .face { display: none; }
+  .dock { grid-template-columns: 1fr; }
+}
+@media (max-height: 700px) and (min-width: 901px) { .proof { display: none; } }
+@media (prefers-reduced-motion: reduce) { .playhead { box-shadow: none; } }
 </style>
 <style>html,body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
 
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Bitdepth Audio">
-      <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8" stroke-linejoin="miter"/></svg>
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#0e1320" stroke="#222b3e"/><path d="M4 13h2v-4h2v-3h2v-1h2v1h2v3h2v4h2v4h2v3h2" fill="none" stroke="#37e3cf" stroke-width="1.8"/></svg>
       BITDEPTH
-    </a>
-    <nav class="links" aria-label="Sections">
-      <a href="#studio">Studio</a>
-      <a href="#plugins">Plugins</a>
-      <a href="#capture">Capture</a>
-    </nav>
-    <a class="btn primary" href="#access">Early access</a>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <canvas id="wave" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <span class="label">Bitdepth Studio · macOS · Early access</span>
-      <h1>Your plugins. Your hardware. <em>One studio.</em></h1>
-      <p class="lede">A recording and mixing studio for the Mac, built around a low-latency engine, Bitdepth instruments and effects that live inside it, and the outboard gear already on your desk.</p>
-      <div class="cta">
-        <a class="btn primary" href="#access">Get early access</a>
-        <a class="btn" href="#plugins">See the plugins</a>
-        <span class="note">Apple Silicon · VST3, CLAP, AU</span>
-      </div>
-      <figure class="shot">
-        <img src="img/studio.jpg" alt="Bitdepth Studio: tracks in the arrangement, with the Anvil and Halo amp plugins docked in the device view below" width="1600" height="997">
-        <figcaption><span>Guitar track · Anvil → Halo, docked in the device view</span><span>64-sample buffer · 44.1 kHz</span></figcaption>
-      </figure>
     </div>
-  </section>
+    <a class="btn" id="buy" href="#" aria-disabled="true">Early access opens soon <span>$49</span></a>
+  </header>
 
-  <div class="specs">
-    <div class="wrap">
-      <div class="spec"><b>32</b><span>sample buffers, stable</span></div>
-      <div class="spec"><b>200</b><span>tracks recording and playing at once, zero dropouts</span></div>
-      <div class="spec"><b>PDC</b><span>plugin and outboard latency compensated</span></div>
-      <div class="spec"><b>27</b><span>Bitdepth plugins included</span></div>
-    </div>
-  </div>
-
-  <section class="block" id="studio">
-    <div class="wrap">
-      <div class="head">
-        <span class="label">The studio</span>
-        <h2>Fast where it counts, quiet where it doesn't.</h2>
-        <p class="lede">An engine written for small buffers and big sessions, and a workflow that keeps your plugins and your hardware in the same window as your tracks.</p>
-      </div>
-      <div class="features">
-        <div class="feature"><span class="label">Engine</span><h3>Low latency at scale</h3><p>Parallel processing across every core, joined to macOS audio workgroups. Plugins rest at silence, so idle tracks cost nothing.</p></div>
-        <div class="feature"><span class="label">Plugins</span><h3>Docked, not floating</h3><p>Plugin faces open inside the studio, side by side under the track. Presets, bypass and automation for every parameter.</p></div>
-        <div class="feature"><span class="label">Hardware</span><h3>Outboard as a track</h3><p>Bitdepth finds what is patched into your interface, measures each loop's round trip, and keeps it in time.</p></div>
-        <div class="feature"><span class="label">MIDI</span><h3>Play and record</h3><p>Any controller, hot-plugged. Notes, sustain, mod wheel and pitch bend, recorded to the sample and edited in the piano roll.</p></div>
-        <div class="feature"><span class="label">Finish</span><h3>Bounce, freeze, export</h3><p>Mixdown and stems with LUFS and true peak. Freeze heavy tracks to free the CPU and keep their plugins for later.</p></div>
-        <div class="feature"><span class="label">Safety</span><h3>Nothing lost</h3><p>Atomic saves, rolling backups and continuous crash recovery. A plugin that crashes on load is set aside, not loaded again.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="plugins">
-    <div class="wrap">
-      <div class="head">
-        <span class="label">The plugins</span>
-        <h2>Instruments and effects with a point of view.</h2>
-        <p class="lede">Every Bitdepth plugin runs in Bitdepth Studio, Ableton Live, Logic or any VST3, CLAP or AU host.</p>
-      </div>
-      <div class="plugins">
-        <article class="plugin">
-          <div class="img"><img src="img/anvil.jpg" alt="Anvil amp head: graphite faceplate with copper piping" width="1000" height="401" loading="lazy"></div>
-          <div class="body">
-            <div class="kind"><h3>Anvil</h3><span class="label">Amp head</span></div>
-            <p>A modern high-gain head with a drop-tune pedal in front and Collapse: every pick becomes a loop that decays, darkens and sags on its own clock.</p>
-            <dl><div><dt>Drop</dt><dd>−1 to −7, octave</dd></div><div><dt>Latency</dt><dd>0 (Drop on: 5.3 ms)</dd></div></dl>
-          </div>
-        </article>
-        <article class="plugin">
-          <div class="img"><img src="img/halo.jpg" alt="Halo amp head: champagne faceplate with black knobs" width="800" height="491" loading="lazy"></div>
-          <div class="body">
-            <div class="kind"><h3>Halo</h3><span class="label">Amp head</span></div>
-            <p>The clean and edge-of-breakup amp: headroom, bloom and sag you can hear in the way a chord opens up.</p>
-            <dl><div><dt>Dynamics</dt><dd>Headroom, Bloom, Reserve, Response</dd></div></dl>
-          </div>
-        </article>
-        <article class="plugin">
-          <div class="img"><img src="img/ballast.jpg" alt="Ballast: oxblood faceplate with a harmonic ladder display" width="1000" height="540" loading="lazy"></div>
-          <div class="body">
-            <div class="kind"><h3>Ballast</h3><span class="label">Bass enhancer</span></div>
-            <p>Harmonics above the low end, so bass reads on laptops and phones without adding sub energy. A live ladder shows what it adds.</p>
-            <dl><div><dt>Latency</dt><dd>0</dd></div><div><dt>Level-stable</dt><dd>±0.0 dB, −40 to 0 dBFS</dd></div></dl>
-          </div>
-        </article>
-        <article class="plugin">
-          <div class="img"><img src="img/replica.jpg" alt="Replica rack unit showing a loaded model and impulse response" width="1000" height="342" loading="lazy"></div>
-          <div class="body">
-            <div class="kind"><h3>Replica</h3><span class="label">Captured hardware</span></div>
-            <p>Plays neural models of your own amps, preamps and pedals, with cab and reverb impulse responses. Reads NAM files too.</p>
-            <dl><div><dt>Lite model</dt><dd>12% of one core</dd></div><div><dt>IR</dt><dd>zero-latency convolution</dd></div></dl>
-          </div>
-        </article>
-      </div>
-      <div class="roster" aria-label="More Bitdepth plugins">
-        <div><b>Saga</b><span>Clock-domain looper and delay</span></div>
-        <div><b>Engram</b><span>Reverb that remembers by harmony</span></div>
-        <div><b>Revenant</b><span>Learns your playing, dreams it back</span></div>
-        <div><b>Ribbon</b><span>Tape echo with an erase head</span></div>
-        <div><b>Aeolian</b><span>Sympathetic string harp</span></div>
-        <div><b>Worldline</b><span>Drawable granular time warp</span></div>
-        <div><b>Heirloom</b><span>Worn records and old tape</span></div>
-        <div><b>Undertow</b><span>Pitch-tracking sub</span></div>
-        <div><b>Lodestone</b><span>Magnetic distortion</span></div>
-        <div><b>Tolex</b><span>Physically modelled cabinet</span></div>
-        <div><b>Contour</b><span>Dynamic EQ</span></div>
-        <div><b>Lucid</b><span>Automatic tonal balance</span></div>
-        <div><b>Meridian</b><span>Panner and width</span></div>
-        <div><b>Shiver</b><span>Tremolo</span></div>
-        <div><b>Smear</b><span>Resonator bank</span></div>
-        <div><b>Vault</b><span>Reverb</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="capture">
-    <div class="wrap capture">
-      <div>
-        <div class="head" style="margin-bottom:0">
-          <span class="label">Capture</span>
-          <h2>Model the gear you already own.</h2>
-          <p class="lede">Capture Hardware plays a test signal through your amp, preamp, pedal or reverb and records what comes back, sample-locked to your interface.</p>
-        </div>
-        <ol class="steps">
-          <li><div><b>Capture</b><span>Pick the output that feeds the gear and the input it returns on. About 3 minutes for a device, 45 seconds for an impulse response.</span></div></li>
-          <li><div><b>Train</b><span>One click trains a model on your Mac, in the background, in about 120 MB of memory.</span></div></li>
-          <li><div><b>Play</b><span>Load it in Replica, in Bitdepth Studio or any other host.</span></div></li>
-        </ol>
-      </div>
-      <figure class="shot" style="margin:0">
-        <img src="img/replica.jpg" alt="Replica showing a trained model: WaveNet lite at 48 kHz, ESR 0.0016" width="1000" height="342" loading="lazy">
-        <figcaption><span>Trained model · WaveNet lite · 48 kHz</span><span>validation ESR 0.0016</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <div class="wrap">
-    <section class="access" id="access">
-      <div>
-        <span class="label">Early access</span>
-        <h2 style="margin-top:12px">Get in early.</h2>
-        <p class="lede" style="margin-top:14px">Early access is Bitdepth Studio and every Bitdepth plugin, with updates as they ship, at an early price.</p>
-        <ul>
-          <li>macOS on Apple Silicon</li>
-          <li>Bitdepth Studio, the full plugin collection and Replica</li>
-          <li>Updates delivered inside the app</li>
-          <li>VST3, CLAP and AU for your other DAWs</li>
-        </ul>
-      </div>
-      <form class="signup" id="signup" novalidate>
-        <label for="email">Email for the early-access invite</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@studio.com" required>
-        <button class="btn primary" type="submit">Request an invite</button>
-        <p class="formnote" id="formnote" aria-live="polite"></p>
-      </form>
+  <main class="main">
+    <section class="pitch">
+      <span class="tag">Bitdepth Studio · macOS · Early access</span>
+      <h1>The studio for your plugins <em>and your gear.</em></h1>
+      <p class="lede">A Mac DAW with a low-latency engine, 26 Bitdepth instruments and effects docked in the window, and outboard hardware that plays in time like a plugin. Press play and swap the amp.</p>
+      <ul class="proof">
+        <li><b>32</b><span>sample buffers, with 200 tracks recording and playing and zero dropouts</span></li>
+        <li><b>26</b><span>Bitdepth plugins included, in VST3 and CLAP for your other DAWs too</span></li>
+        <li><b>3 min</b><span>to capture your own amp or pedal and play it as a model</span></li>
+      </ul>
+      <span class="fine">Studio, every plugin and updates. Apple Silicon, macOS 11+.</span>
     </section>
-  </div>
-</main>
 
-<footer>
-  <div class="wrap">
-    <span>Bitdepth Audio</span>
-    <span>Made for the Mac.</span>
-  </div>
-</footer>
+    <section class="daw" aria-label="Playable demo session">
+      <div class="bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 12 12"><path id="glyph" d="M2 1l9 5-9 5z"/></svg></button>
+        <span class="chip" id="pos">1. 1. 1</span>
+        <span class="chip">96 BPM</span>
+        <span class="grow"></span>
+        <span class="title">Demo session</span>
+      </div>
+      <div class="ruler"><span></span><div class="marks" id="marks"></div></div>
+      <div class="tracks" id="tracks">
+        <div class="playhead" id="ph" aria-hidden="true"></div>
+      </div>
+      <div class="dock">
+        <div>
+          <span class="label" id="docklabel">Guitar · amp</span>
+          <div class="choices" id="amps"></div>
+          <span class="label" style="margin-top:8px">Bass · Ballast</span>
+          <div class="choices" id="bassfx"></div>
+        </div>
+        <div class="face" id="face" role="img" aria-label="The selected plugin's face"></div>
+      </div>
+      <div class="status" id="status">Press play. Every sound here was rendered by the real Bitdepth plugins.</div>
+    </section>
+  </main>
+</div>
 
 <script>
-// Hero: a sine wave drawn at a slowly changing bit depth (2 to 12 bits).
 (function () {
-  const c = document.getElementById('wave');
-  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const g = c.getContext('2d');
-  let w = 0, h = 0;
-  function size() { const r = c.getBoundingClientRect(); const d = devicePixelRatio || 1; w = r.width; h = r.height; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); }
-  size(); addEventListener('resize', size);
-  function frame(t) {
-    g.clearRect(0, 0, w, h);
-    const bits = 2 + Math.round(5 + 5 * Math.sin(t / 3800));
-    const steps = Math.pow(2, bits) / 2;
-    const mid = h * 0.62, amp = h * 0.22;
-    for (const [phase, col, lw] of [[0, 'rgba(55,227,207,0.9)', 1.6], [2.1, 'rgba(255,181,71,0.35)', 1]]) {
-      g.beginPath();
-      for (let x = 0; x <= w; x += 2) {
-        const v = Math.sin(x / w * Math.PI * 4 + t / 1400 + phase) * Math.sin(x / w * Math.PI);
-        const q = Math.round(v * steps) / steps;
-        const y = mid - q * amp;
-        x ? g.lineTo(x, y) : g.moveTo(x, y);
-      }
-      g.strokeStyle = col; g.lineWidth = lw; g.shadowColor = col; g.shadowBlur = 12; g.stroke();
-    }
-    g.shadowBlur = 0;
-    g.font = '11px JetBrains Mono, monospace'; g.fillStyle = 'rgba(138,148,173,0.8)';
-    g.fillText(bits + '-bit', w - 64, mid + amp + 28);
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
+  const LOOP = 10.1;
+  const tracks = [
+    { id: 'drums', name: 'Drums', color: '#5684ff', stems: { on: 'drums' }, gain: 0.8 },
+    { id: 'bass', name: 'Bass', color: '#ffb547', stems: { dry: 'bass-dry', ballast: 'bass-ballast' }, pick: 'ballast', gain: 0.85 },
+    { id: 'guitar', name: 'Guitar', color: '#37e3cf', stems: { di: 'gtr-di', anvil: 'gtr-anvil', collapse: 'gtr-collapse', drop: 'gtr-drop', halo: 'gtr-halo' }, pick: 'anvil', gain: 0.9 },
+  ];
+  const AMPS = [
+    ['di', 'DI (dry)', null], ['anvil', 'Anvil', 'img/anvil.jpg'], ['collapse', 'Anvil · Collapse', 'img/anvil.jpg'],
+    ['drop', 'Anvil · Drop −5', 'img/anvil.jpg'], ['halo', 'Halo', 'img/halo.jpg'],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const tracksEl = $('tracks');
 
-// Sign-up: this prototype has nowhere to send it yet.
-document.getElementById('signup').addEventListener('submit', function (e) {
-  e.preventDefault();
-  const email = document.getElementById('email');
-  const note = document.getElementById('formnote');
-  note.textContent = email.checkValidity() ? 'Prototype: invites are not collected yet.' : 'Enter an email address.';
-});
+  // Ruler: 4 bars.
+  for (let b = 0; b < 4; b++) {
+    const s = document.createElement('span');
+    s.style.left = (b * 25) + '%';
+    s.style.paddingLeft = '4px';
+    s.textContent = b + 1;
+    $('marks').appendChild(s);
+  }
+
+  // Track rows.
+  for (const t of tracks) {
+    const row = document.createElement('div');
+    row.className = 'track';
+    row.style.setProperty('--c', t.color);
+    row.innerHTML = `<div class="head"><b>${t.name}</b><button class="sq m" aria-pressed="false" title="Mute">M</button><button class="sq s" aria-pressed="false" title="Solo">S</button></div><div class="lane"><div class="clip"><canvas></canvas><span>${t.name}</span></div></div>`;
+    tracksEl.appendChild(row);
+    t.row = row;
+    t.canvas = row.querySelector('canvas');
+    row.querySelector('.m').addEventListener('click', (e) => { t.mute = !t.mute; e.currentTarget.classList.toggle('on', t.mute); e.currentTarget.setAttribute('aria-pressed', t.mute); mix(); });
+    row.querySelector('.s').addEventListener('click', (e) => { t.solo = !t.solo; e.currentTarget.classList.toggle('on', t.solo); e.currentTarget.setAttribute('aria-pressed', t.solo); mix(); });
+  }
+
+  // Plugin choices.
+  const guitar = tracks[2], bass = tracks[1];
+  function choiceButtons(el, list, track, gear) {
+    for (const [key, label] of list) {
+      const b = document.createElement('button');
+      b.className = 'choice' + (track.pick === key ? ' on' : '');
+      b.textContent = label;
+      if (gear) b.dataset.gear = gear;
+      b.addEventListener('click', () => {
+        track.pick = key;
+        for (const x of el.children) x.classList.toggle('on', x === b);
+        mix(); face();
+        drawWave(track);
+      });
+      el.appendChild(b);
+    }
+  }
+  choiceButtons($('amps'), AMPS, guitar);
+  choiceButtons($('bassfx'), [['dry', 'Off'], ['ballast', 'On · Bass Guitar']], bass, 'ballast');
+  function face() {
+    const amp = AMPS.find((a) => a[0] === guitar.pick);
+    $('face').style.backgroundImage = amp && amp[2] ? `url(${amp[2]})` : 'none';
+  }
+  face();
+
+  // Audio.
+  let ctx = null, buffers = {}, started = false, t0 = 0, playing = false, loading = null;
+  function bufferFor(name) { return buffers[name]; }
+  async function load() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const names = [...new Set(tracks.flatMap((t) => Object.values(t.stems)))];
+    $('status').textContent = 'Loading the session…';
+    await Promise.all(names.map(async (n) => {
+      const r = await fetch(`audio/${n}.mp4`);
+      buffers[n] = await ctx.decodeAudioData(await r.arrayBuffer());
+    }));
+    for (const t of tracks) {
+      t.out = ctx.createGain();
+      t.out.connect(ctx.destination);
+      t.taps = {};
+      for (const [key, name] of Object.entries(t.stems)) {
+        const g = ctx.createGain();
+        g.gain.value = 0;
+        g.connect(t.out);
+        t.taps[key] = g;
+      }
+      drawWave(t);
+    }
+    mix();
+  }
+  function start() {
+    const when = ctx.currentTime + 0.05;
+    for (const t of tracks) {
+      t.sources = [];
+      for (const [key, name] of Object.entries(t.stems)) {
+        const b = bufferFor(name);
+        const s = ctx.createBufferSource();
+        s.buffer = b;
+        s.loop = true;
+        // Encoder priming, if a browser kept it: loop the last LOOP seconds.
+        const lead = Math.max(0, b.duration - LOOP);
+        s.loopStart = lead;
+        s.loopEnd = lead + LOOP;
+        s.connect(t.taps[key]);
+        s.start(when, lead);
+        t.sources.push(s);
+      }
+    }
+    t0 = when;
+  }
+  function stop() { for (const t of tracks) for (const s of t.sources || []) s.stop(); }
+  function mix() {
+    if (!ctx) return;
+    const solo = tracks.some((t) => t.solo);
+    for (const t of tracks) {
+      const audible = !t.mute && (!solo || t.solo);
+      t.out.gain.setTargetAtTime(audible ? t.gain : 0, ctx.currentTime, 0.015);
+      const keys = Object.keys(t.stems);
+      for (const k of keys) {
+        const on = keys.length === 1 || k === t.pick;
+        t.taps[k].gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.02);
+      }
+    }
+  }
+
+  // Clip waveforms from the selected stem.
+  function drawWave(t) {
+    const name = Object.keys(t.stems).length === 1 ? Object.values(t.stems)[0] : t.stems[t.pick];
+    const b = buffers[name];
+    const c = t.canvas;
+    const r = c.getBoundingClientRect();
+    const d = devicePixelRatio || 1;
+    c.width = Math.max(1, r.width * d); c.height = Math.max(1, r.height * d);
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    if (!b) return;
+    const ch = b.getChannelData(0);
+    const lead = Math.max(0, b.length - Math.round(LOOP * b.sampleRate));
+    const n = b.length - lead;
+    const cols = Math.floor(c.width / (2 * d));
+    g.fillStyle = t.color;
+    for (let i = 0; i < cols; i++) {
+      let pk = 0;
+      const a = lead + Math.floor(i / cols * n), z = lead + Math.floor((i + 1) / cols * n);
+      for (let j = a; j < z; j += 8) pk = Math.max(pk, Math.abs(ch[j]));
+      const h = Math.min(1, pk * 1.2) * c.height * 0.42;
+      g.fillRect(i * 2 * d, c.height / 2 - h, Math.max(1, d), h * 2);
+    }
+  }
+  addEventListener('resize', () => tracks.forEach(drawWave));
+  tracks.forEach(drawWave);
+
+  // Transport.
+  const BEAT = 60 / 96;
+  function tick() {
+    if (!playing) return;
+    const t = ((ctx.currentTime - t0) % LOOP + LOOP) % LOOP;
+    const lane = tracksEl.querySelector('.lane').getBoundingClientRect();
+    const host = tracksEl.getBoundingClientRect();
+    $('ph').style.left = (lane.left - host.left + t / LOOP * lane.width) + 'px';
+    const beats = t / BEAT;
+    $('pos').textContent = `${Math.floor(beats / 4) + 1}. ${Math.floor(beats % 4) + 1}. ${Math.floor((beats % 1) * 4) + 1}`;
+    requestAnimationFrame(tick);
+  }
+  $('play').addEventListener('click', async () => {
+    if (!ctx) {
+      loading = loading || load().catch((e) => { $('status').textContent = 'The demo could not load its audio: ' + e.message; throw e; });
+      await loading;
+    }
+    if (ctx.state === 'suspended') await ctx.resume();
+    playing = !playing;
+    $('play').classList.toggle('on', playing);
+    $('play').setAttribute('aria-label', playing ? 'Stop' : 'Play');
+    $('glyph').setAttribute('d', playing ? 'M2 2h8v8H2z' : 'M2 1l9 5-9 5z');
+    if (playing) { start(); $('status').textContent = 'Swap the amp while it plays. Mute and solo work too.'; requestAnimationFrame(tick); }
+    else { stop(); }
+  });
+})();
 </script>
 
 </body>
